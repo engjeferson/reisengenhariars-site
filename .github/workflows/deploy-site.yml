@@ -16,6 +16,7 @@ on:
       - 'js/**'
       - 'assets/**'
       - 'orcamento/**'
+      - 'apresentacoes/**'
       - 'deploy.py'
       - '.github/workflows/deploy-site.yml'
   workflow_dispatch:

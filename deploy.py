@@ -39,6 +39,7 @@ ALLOWED_TOP_LEVEL = {
     "js",
     "assets",
     "orcamento",
+    "apresentacoes",
 }
 
 # Safety net: never upload these regardless of where they appear
