@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reis Engenharia — Obras em Alvenaria</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Construção residencial de médio e alto padrão em alvenaria: do projeto à entrega das chaves, com engenharia em cada etapa. São Leopoldo e região.">
+<link rel="icon" type="image/png" href="/assets/img/logo/logo-teal.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Reis Engenharia &amp; Construções">
+<meta property="og:title" content="Reis Engenharia — Obras em Alvenaria">
+<meta property="og:description" content="Construção residencial de médio e alto padrão em alvenaria: do projeto à entrega das chaves, com engenharia em cada etapa. São Leopoldo e região.">
+<meta property="og:url" content="https://reisengenhariars.com.br/apresentacoes/alvenaria/">
+<meta property="og:image" content="https://reisengenhariars.com.br/apresentacoes/img/og-alvenaria.jpg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="419">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0F1730; --navy2:#18234A; --deep:#090E1F;
+  --ink:#ECF1F6; --muted:#A3AEC4;
+  --teal:#5ED6CF; --teal-d:#137E79;
+  --sand:#F3F1EC; --sand2:#E7E3DA; --text-l:#16203A; --muted-l:#5B6478;
+  --ease:cubic-bezier(.2,.75,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--deep);overflow:hidden}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.stage{width:1920px;height:1080px;position:relative;flex:none;transform-origin:center center;overflow:hidden;background:var(--navy)}
+
+/* ---------- slides ---------- */
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transform:scale(1.025);
+  transition:opacity .8s var(--ease),transform 1s var(--ease),visibility 0s linear .8s;overflow:hidden}
+.slide.active{opacity:1;visibility:visible;transform:none;transition:opacity .8s var(--ease),transform 1s var(--ease)}
+.slide.before{transform:scale(.975)}
+.dark{background:radial-gradient(120% 95% at 88% 0%,#22305C 0%,#111A36 52%,#0A1026 100%);color:var(--ink)}
+.light{background:var(--sand);color:var(--text-l)}
+.tealbg{background:var(--teal);color:#0C1630}
+
+/* reveal system */
+.rv{opacity:0}
+.slide.active .rv{animation:rise 1s var(--ease) both;animation-delay:calc(var(--d,0) * 1ms + 250ms)}
+.slide.active .rv.fade{animation-name:fadeIn}
+.slide.active .rv.left{animation-name:fromLeft}
+@keyframes rise{from{opacity:0;transform:translateY(38px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fromLeft{from{opacity:0;transform:translateX(-50px)}to{opacity:1;transform:none}}
+
+/* photos: wipe + ken burns */
+.ph{position:relative;overflow:hidden;border-radius:16px;background:#1b2547}
+.light .ph{background:var(--sand2)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.slide.active .ph{animation:wipe 1.15s var(--ease) both;animation-delay:calc(var(--d,0) * 1ms + 350ms)}
+.slide.active .ph img{animation:kb 9s ease-out both;animation-delay:calc(var(--d,0) * 1ms + 350ms)}
+@keyframes wipe{from{clip-path:inset(100% 0 0 0 round 16px)}to{clip-path:inset(0 0 0 0 round 16px)}}
+@keyframes kb{from{transform:scale(1.16)}to{transform:scale(1)}}
+.ph.contain img{object-fit:contain;background:#fff}
+
+/* type */
+.eyebrow{font-family:Montserrat;font-weight:700;font-size:22px;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:18px}
+.light .eyebrow{color:var(--teal-d)}
+.tealbg .eyebrow{color:#0C1630}
+.eyebrow .n{display:inline-flex;align-items:center;justify-content:center;min-width:54px;height:40px;padding:0 10px;border:2px solid currentColor;border-radius:8px;letter-spacing:.06em}
+h1{font-family:Montserrat;font-weight:800;font-size:124px;line-height:1.02;letter-spacing:-.02em}
+h2{font-family:Montserrat;font-weight:800;font-size:76px;line-height:1.06;letter-spacing:-.015em}
+h3{font-family:Montserrat;font-weight:700;font-size:34px;line-height:1.2}
+p,li{font-size:29px;line-height:1.5}
+.lead{font-size:34px;line-height:1.45;color:var(--muted)}
+.light .lead{color:var(--muted-l)}
+.muted{color:var(--muted)} .light .muted{color:var(--muted-l)}
+.t{color:var(--teal)} .light .t{color:var(--teal-d)}
+.small{font-size:22px;line-height:1.45}
+.bar{width:96px;height:6px;border-radius:3px;background:var(--teal);margin:34px 0 38px;transform-origin:left}
+.light .bar{background:var(--teal-d)}
+.slide.active .bar{animation:grow .9s var(--ease) both;animation-delay:calc(var(--d,0) * 1ms + 250ms)}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+ul.ticks{list-style:none;display:flex;flex-direction:column;gap:16px}
+ul.ticks li{position:relative;padding-left:44px}
+ul.ticks li::before{content:"";position:absolute;left:0;top:.52em;width:16px;height:16px;border-radius:4px;background:var(--teal);transform:rotate(45deg)}
+.light ul.ticks li::before{background:var(--teal-d)}
+ul.ticks li .muted{display:block;font-size:24px}
+
+/* standard stage layout */
+.split{position:absolute;left:128px;right:128px;top:120px;bottom:150px;display:grid;grid-template-columns:640px 1fr;gap:88px}
+.split.rev{grid-template-columns:1fr 640px}
+.col{display:flex;flex-direction:column;justify-content:center;min-height:0}
+.mosaic{display:grid;gap:22px;min-height:0;height:100%}
+.callout{margin-top:40px;padding:30px 34px;border-radius:16px;background:rgba(94,214,207,.1);border:1.5px solid rgba(94,214,207,.45)}
+.light .callout{background:#fff;border-color:#d7d2c6}
+.callout .big{font-family:Montserrat;font-weight:800;font-size:64px;line-height:1;color:var(--teal);letter-spacing:-.02em}
+.light .callout .big{color:var(--teal-d)}
+.callout p{font-size:26px;margin-top:10px}
+
+/* footer (injected) */
+.foot{position:absolute;left:128px;right:128px;bottom:52px;display:flex;align-items:center;justify-content:space-between;font-family:Montserrat;font-weight:600;font-size:18px;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.foot .brand{display:flex;align-items:center;gap:16px}
+.foot .brand img{height:34px}
+.light .foot{color:var(--muted-l)}
+.foot .pg b{color:var(--teal)} .light .foot .pg b{color:var(--teal-d)}
+
+/* ---------- specific slides ---------- */
+.cover .cover-photo{position:absolute;right:0;top:0;width:1180px;height:1080px}
+.cover .cover-photo .ph{width:100%;height:100%;border-radius:0}
+.cover .shade{position:absolute;inset:0;background:linear-gradient(90deg,#0A1026 0%,#0A1026 40%,rgba(10,16,38,.78) 55%,rgba(10,16,38,.15) 80%,rgba(10,16,38,0) 100%)}
+.cover .ctext{position:absolute;left:128px;top:128px;bottom:128px;width:900px;display:flex;flex-direction:column;justify-content:center}
+.cover .logo{width:420px;margin-bottom:70px}
+.cover h1{margin:26px 0 30px}
+.cover .meta{margin-top:56px;display:flex;gap:28px;font-family:Montserrat;font-weight:600;font-size:20px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.cover .meta span+span::before{content:"·";margin-right:28px;color:var(--teal)}
+.frame{position:absolute;border:3px solid var(--teal);border-radius:4px;pointer-events:none}
+.slide.active .frame{animation:frameIn 1.4s var(--ease) both;animation-delay:900ms}
+@keyframes frameIn{from{clip-path:inset(0 100% 100% 0)}to{clip-path:inset(0 0 0 0)}}
+
+.about{position:absolute;left:128px;right:128px;top:120px;bottom:150px;display:grid;grid-template-columns:1fr 700px;gap:96px}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:20px}
+.pillars h3{font-size:28px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-d);margin-bottom:12px}
+.pillars p{font-size:25px;line-height:1.5}
+.stat{display:flex;align-items:flex-end;gap:26px;margin-bottom:34px}
+.stat .num{font-family:Montserrat;font-weight:800;font-size:210px;line-height:.82;letter-spacing:-.04em;color:var(--teal-d)}
+.stat p{font-size:28px;line-height:1.35;max-width:330px;padding-bottom:8px}
+.trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;height:520px}
+
+.cards4{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-content:center}
+.card{padding:38px 38px 40px;border-radius:18px;background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.1)}
+.card .k{font-family:Montserrat;font-weight:800;font-size:22px;color:var(--teal);letter-spacing:.14em;margin-bottom:18px}
+.card h3{font-size:31px;margin-bottom:12px}
+.card p{font-size:24px;color:var(--muted)}
+
+.method{position:absolute;left:128px;right:128px;top:120px;bottom:150px;display:flex;flex-direction:column}
+.timeline{position:relative;margin-top:auto;margin-bottom:auto}
+.timeline svg{position:absolute;left:0;top:0;width:1664px;height:80px;overflow:visible}
+.timeline .line{stroke:var(--teal-d);stroke-width:4;stroke-dasharray:1500;stroke-dashoffset:0}
+.slide.active .timeline .line{animation:draw 1.8s var(--ease) both;animation-delay:500ms}
+@keyframes draw{from{stroke-dashoffset:1500}to{stroke-dashoffset:0}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:64px;position:relative}
+.step .dot{width:80px;height:80px;border-radius:50%;background:var(--text-l);color:var(--teal);display:flex;align-items:center;justify-content:center;font-family:Montserrat;font-weight:800;font-size:28px;margin-bottom:40px;box-shadow:0 0 0 10px var(--sand)}
+.step h3{font-size:40px;margin-bottom:16px}
+.step p{font-size:27px;color:var(--muted-l);max-width:460px}
+
+.rt{position:absolute;left:128px;right:128px;top:120px;bottom:150px;display:grid;grid-template-columns:560px 1fr;gap:110px;align-items:center}
+.portrait{position:relative;width:520px;height:520px}
+.portrait .ph{position:absolute;inset:26px;border-radius:50%}
+.slide.active .portrait .ph{animation:pop 1.1s var(--ease) both;animation-delay:300ms}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+.portrait svg{position:absolute;inset:0;width:520px;height:520px}
+.portrait .ring{fill:none;stroke:var(--teal);stroke-width:4;stroke-dasharray:1600;stroke-linecap:round}
+.slide.active .portrait .ring{animation:ring 2s var(--ease) both;animation-delay:500ms}
+@keyframes ring{from{stroke-dashoffset:1600}to{stroke-dashoffset:0}}
+.rt .role{font-family:Montserrat;font-weight:600;font-size:26px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-top:18px}
+
+.statement{position:absolute;left:128px;right:128px;top:120px;bottom:150px;display:grid;grid-template-columns:1fr 640px;gap:100px;align-items:center}
+.statement h2{font-size:96px}
+.statement p{font-size:34px;line-height:1.5;margin-top:40px;max-width:820px}
+.tealbg .foot{color:#0C1630} .tealbg .foot .pg b{color:#0C1630}
+
+.stages{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:56px}
+.chip{border-radius:16px;padding:26px 26px 28px;background:rgba(255,255,255,.045);border:1.5px solid rgba(255,255,255,.1);min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.chip .n{font-family:Montserrat;font-weight:800;font-size:30px;color:var(--teal)}
+.chip .nm{font-family:Montserrat;font-weight:600;font-size:25px;line-height:1.25}
+.chip.end{grid-column:span 2;background:var(--teal);color:#0C1630;border-color:var(--teal)}
+.chip.end .n{color:#0C1630}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:44px;flex:1;min-height:0}
+.duo .pane{display:flex;flex-direction:column;gap:22px;min-height:0}
+.duo .pane .ph{flex:1;min-height:0}
+.duo .pane h3{display:flex;align-items:center;gap:16px}
+.duo .pane p{font-size:26px}
+.tag{display:inline-block;font-family:Montserrat;font-weight:700;font-size:18px;letter-spacing:.16em;text-transform:uppercase;padding:8px 14px;border-radius:999px;background:rgba(94,214,207,.15);color:var(--teal)}
+.light .tag{background:#fff;color:var(--teal-d)}
+
+.chips{display:flex;flex-wrap:wrap;gap:16px;margin-top:40px}
+.chips span{font-family:Montserrat;font-weight:600;font-size:24px;padding:16px 26px;border-radius:999px;border:1.5px solid rgba(94,214,207,.5);color:var(--ink)}
+
+table.cov{width:100%;border-collapse:collapse;margin-top:44px;font-size:28px}
+table.cov td{padding:22px 10px;border-bottom:1.5px solid #d9d4c8}
+table.cov tr td:first-child{font-family:Montserrat;font-weight:700;width:44%}
+table.cov tr td:last-child{text-align:right;color:var(--muted-l)}
+table.cov tr td b{color:var(--text-l)}
+.slide.active table.cov tr{animation:rise .8s var(--ease) both}
+
+.gallery{position:absolute;left:128px;right:128px;top:270px;bottom:150px;display:grid;gap:22px}
+.headrow{position:absolute;left:128px;right:128px;top:120px;display:flex;align-items:flex-end;justify-content:space-between}
+
+.contact{position:absolute;left:128px;right:128px;top:128px;bottom:128px;display:grid;grid-template-columns:1fr 1px 1fr;gap:110px;align-items:center}
+.contact .vline{width:2px;height:620px;background:linear-gradient(var(--teal),transparent);transform-origin:top}
+.slide.active .contact .vline{animation:growY 1.2s var(--ease) both;animation-delay:400ms}
+@keyframes growY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.clist{display:flex;flex-direction:column;gap:30px}
+.ci{display:flex;align-items:center;gap:26px;font-size:32px}
+.ci .ic{width:64px;height:64px;border-radius:50%;background:rgba(94,214,207,.14);display:flex;align-items:center;justify-content:center;flex:none}
+.ci svg{width:30px;height:30px;stroke:var(--teal);fill:none;stroke-width:2}
+.qr{width:220px;height:220px;border-radius:16px;padding:14px;background:#fff;margin-top:20px}
+.qr img{width:100%;height:100%}
+
+/* RDO */
+.rdo{position:absolute;left:128px;right:128px;top:110px;bottom:150px;display:grid;grid-template-columns:1fr 900px;gap:60px}
+.feats{display:flex;flex-direction:column;gap:22px;margin-top:44px}
+.feat{display:flex;align-items:center;gap:24px}
+.feat p{font-size:28px}
+.feat .ic{width:62px;height:62px;border-radius:16px;background:rgba(94,214,207,.13);border:1.5px solid rgba(94,214,207,.35);display:flex;align-items:center;justify-content:center;flex:none}
+.feat svg{width:30px;height:30px;stroke:var(--teal);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.phones{position:relative;height:100%;perspective:1800px}
+.phone{position:absolute;padding:13px;border-radius:52px;background:#0a0c10;box-shadow:0 0 0 2px #3b434d,0 0 0 5px #151a22,0 50px 90px rgba(0,0,0,.6);transform:translateX(var(--x)) rotateY(var(--ry)) translateZ(var(--tz))}
+.phone.main{width:380px;height:780px}
+.phone.side{width:350px;height:620px;filter:brightness(.82)}
+.slide.active .phone{animation:phoneIn 1.3s var(--ease) both;animation-delay:calc(var(--d,0) * 1ms + 300ms)}
+@keyframes phoneIn{from{opacity:0;transform:translateX(var(--x)) translateY(160px) rotateY(var(--ry)) translateZ(var(--tz))}to{opacity:1;transform:translateX(var(--x)) rotateY(var(--ry)) translateZ(var(--tz))}}
+.toast{position:absolute;display:flex;align-items:center;gap:18px;padding:18px 26px 18px 18px;border-radius:20px;background:rgba(246,248,250,.96);color:#14203a;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.toast .ok{width:48px;height:48px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;flex:none}
+.toast svg{width:26px;height:26px;stroke:#0C1630;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.toast b{display:block;font-family:Montserrat;font-size:22px}
+.toast span{font-size:19px;color:#5B6478}
+.slide.active .toast{animation:toastIn .9s cubic-bezier(.3,1.4,.5,1) both;animation-delay:1700ms}
+@keyframes toastIn{from{opacity:0;transform:translateY(30px) scale(.85)}to{opacity:1;transform:none}}
+
+
+/* app screens */
+.phone .scr{width:100%;height:100%;border-radius:40px;overflow:hidden;background:#F4F5F7;color:#16181D;font-family:Inter,sans-serif;font-size:13px;line-height:1.35;padding:44px 16px 16px}
+.phone.main .scr{padding:0}
+.ap-nav{height:64px;background:#111827;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px}
+.ap-nav img{height:30px}
+.ap-body{padding:12px;display:flex;flex-direction:column;gap:10px}
+.ap-hero{width:100%;height:150px;object-fit:cover;border-radius:12px;display:block}
+.ap-card{background:#fff;border:1px solid #E6E8EC;border-radius:14px;padding:12px 14px}
+.ap-row{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.ap-name{font-size:19px;font-family:Inter;font-weight:700}
+.ap-pill{font-size:11px;color:#237a45;background:#E7F5EC;border:1px solid #9BD3AE;border-radius:999px;padding:3px 9px}
+.ap-mut{color:#6B7280;font-size:12px;margin-top:4px}
+.ap-bar{height:6px;border-radius:3px;background:#EEF0F3;margin-top:7px;overflow:hidden}
+.ap-bar i{display:block;height:100%;border-radius:3px;background:#1F6F63;transform-origin:left}
+.ap-bar.g i{background:#2E9E5B}
+.ap-3{display:grid;grid-template-columns:repeat(3,1fr);margin-top:10px;font-size:11px;color:#6B7280}
+.ap-3 b{display:block;color:#16181D;font-size:12px;font-weight:600;margin-top:2px}
+.ap-h{display:block;font-size:15px;margin-bottom:4px}
+.ap-st{margin-top:8px}
+.ap-stl{display:flex;justify-content:space-between;font-size:12px}
+.ap-stl span+span{color:#6B7280}
+.slide.active .ap-bar i{animation:fill 1.4s var(--ease) both;animation-delay:calc(var(--k,0) * 110ms + 1200ms)}
+.slide.active .ap-st{--dl:calc(var(--k,0) * 110ms + 1200ms)}
+.slide.active .ap-st .ap-bar i{animation-delay:calc(var(--k,0) * 110ms + 1300ms)}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.ap-top{display:flex;justify-content:space-between;align-items:center;font-size:16px;color:#16181D;padding:0 4px}
+.ap-top b{font-family:Inter;font-weight:700}
+.ap-sub{font-size:11px;color:#6B7280;margin:8px 0 10px}
+.ap-wk,.ap-cal{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.ap-wk{font-size:11px;color:#6B7280;margin-bottom:4px}
+.ap-cal{row-gap:4px}
+.rdo-d{height:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;color:#B4B9C2;border-radius:50%;margin:0 1px}
+.rdo-d svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2}
+.rdo-d.on{background:#E3F1E6;color:#2C8A50;font-weight:600}
+.rdo-d.rain{background:#F9DADC;color:#D23B44}
+.rdo-d.sel{background:#1F6F63;color:#fff}
+.slide.active .rdo-d.on{animation:dayPop .6s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--k,0) * 45ms + 1100ms)}
+@keyframes dayPop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.ap-rdoh{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-top:12px;padding-top:10px;border-top:1px solid #E6E8EC}
+.ap-rdoh span{display:flex;align-items:center;gap:4px;color:#4B5563}
+.ap-rdoh svg{width:13px;height:13px;fill:none;stroke:#4B5563;stroke-width:2}
+.ap-ph2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.ap-ph2 img,.ap-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
+.ap-tag{font-size:11px;color:#1F6F63;background:#E3F1EE;border-radius:999px;padding:3px 10px;display:inline-block;margin:8px 0 8px}
+.ap-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.slide.active .ap-grid img{animation:fadeIn .7s ease both;animation-delay:calc(var(--k,0) * 120ms + 1300ms)}
+
+/* ---------- chrome ---------- */
+.progress{position:fixed;left:0;bottom:0;height:4px;background:var(--teal);width:0;transition:width .6s var(--ease);z-index:5}
+.hint{position:fixed;right:20px;bottom:16px;font:500 13px Inter,sans-serif;color:#7d89a3;opacity:0;transition:opacity .5s;z-index:5;pointer-events:none}
+.hint.show{opacity:1}
+.navbtn{position:fixed;top:50%;width:56px;height:56px;margin-top:-28px;border-radius:50%;border:1px solid rgba(255,255,255,.15);background:rgba(10,16,38,.45);color:#fff;font-size:24px;cursor:pointer;opacity:0;transition:opacity .3s;z-index:5;backdrop-filter:blur(6px)}
+.navbtn.l{left:18px}.navbtn.r{right:18px}
+body.mouse .navbtn{opacity:.8}
+@media print{
+  html,body{overflow:visible;height:auto;background:#fff}
+  .deck{position:static;display:block}
+  .stage{transform:none!important;height:auto;overflow:visible;background:none}
+  .slide{position:relative;opacity:1;visibility:visible;transform:none;width:1920px;height:1080px;page-break-after:always}
+  .rv{opacity:1}
+  .progress,.hint,.navbtn{display:none}
+  @page{size:1920px 1080px;margin:0}
+}
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage" id="stage">
+
+<!-- 01 CAPA -->
+<section class="slide dark cover nofoot">
+  <div class="cover-photo"><div class="ph" style="--d:0"><img src="../img/ap-98e648e061.jpg" alt="Residência executada pela Reis Engenharia"></div></div>
+  <div class="shade"></div>
+  <div class="frame" style="right:110px;top:110px;width:300px;height:300px;border-left:none;border-bottom:none"></div>
+  <div class="ctext">
+    <img class="logo rv fade" src="../img/ap-a945857592.png" alt="Reis Engenharia & Construções">
+    <div class="eyebrow rv" style="--d:250">Construção residencial · Médio e alto padrão</div>
+    <h1 class="rv" style="--d:380">Obras em<br><span class="t">alvenaria</span></h1>
+    <p class="lead rv" style="--d:520">Do projeto à entrega das chaves,<br>com engenharia em cada etapa.</p>
+    <div class="meta rv" style="--d:680"><span>São Leopoldo e região</span><span>RS</span></div>
+  </div>
+  <aside>Abertura.</aside>
+</section>
+
+<!-- 02 A EMPRESA -->
+<section class="slide light">
+  <div class="about">
+    <div class="col">
+      <div class="eyebrow rv">A empresa</div>
+      <h2 class="rv" style="--d:100;font-size:68px">Engenharia que entrega o que promete.</h2>
+      <div class="bar" style="--d:200"></div>
+      <div class="pillars">
+        <div class="rv" style="--d:300"><h3>História</h3><p>Desde 2019 construindo com engenharia, especializada em obras de alto padrão em São Leopoldo e região.</p></div>
+        <div class="rv" style="--d:420"><h3>Missão</h3><p>Construir com excelência e inovação, entregando no prazo e com total satisfação do cliente.</p></div>
+        <div class="rv" style="--d:540"><h3>Valores</h3><p>Qualidade, comprometimento, inovação e responsabilidade.</p></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="stat rv" style="--d:200"><div class="num"><span data-count="8">8</span></div><p><b>anos</b> construindo em São Leopoldo e região, <b>desde 2019</b></p></div>
+      <div class="trio">
+        <div class="ph" style="--d:350"><img src="../img/ap-94f69e2299.jpg" alt="Atendimento ao cliente no escritório"></div>
+        <div class="ph" style="--d:470"><img src="../img/ap-0758e8d27d.jpg" alt="Engenheiro na laje"></div>
+        <div class="ph" style="--d:590"><img src="../img/ap-7aeae4bb29.jpg" alt="Acompanhamento em obra"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 DIFERENCIAIS -->
+<section class="slide dark">
+  <div class="split rev">
+    <div class="col">
+      <div class="eyebrow rv">Nossos diferenciais</div>
+      <h2 class="rv" style="--d:100">Por que construir com a Reis</h2>
+      <div class="cards4" style="margin-top:52px">
+        <div class="card rv" style="--d:250"><div class="k">01</div><h3>Experiência comprovada</h3><p>Projetos residenciais de alta complexidade, com segurança e qualidade em todas as etapas.</p></div>
+        <div class="card rv" style="--d:370"><div class="k">02</div><h3>Equipe técnica</h3><p>Engenheiros qualificados acompanham cada fase da obra, sempre buscando a melhor solução.</p></div>
+        <div class="card rv" style="--d:490"><div class="k">03</div><h3>Gestão eficiente</h3><p>Ferramentas de gestão para cumprir o prazo e o orçamento combinados.</p></div>
+        <div class="card rv" style="--d:610"><div class="k">04</div><h3>Qualidade e sustentabilidade</h3><p>Menos impacto ambiental, sem abrir mão do padrão de acabamento.</p></div>
+      </div>
+    </div>
+    <div class="mosaic" style="grid-template-rows:1fr 1fr">
+      <div class="ph" style="--d:300"><img src="../img/ap-3e8289fc48.jpg" alt="Obra em andamento, três pavimentos"></div>
+      <div class="ph" style="--d:450"><img src="../img/ap-f9e4e2d432.jpg" alt="Fachada em execução"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 METODOLOGIA -->
+<section class="slide light">
+  <div class="method">
+    <div class="eyebrow rv">Metodologia de trabalho</div>
+    <h2 class="rv" style="--d:100">Três fases, um responsável<br>do começo ao fim.</h2>
+    <div class="timeline">
+      <svg viewBox="0 0 1664 80" preserveAspectRatio="none" aria-hidden="true"><line class="line" x1="40" y1="40" x2="1624" y2="40"/></svg>
+      <div class="steps">
+        <div class="step rv" style="--d:500"><div class="dot">01</div><h3>Planejamento detalhado</h3><p>Do estudo inicial ao cronograma da obra, tudo definido antes de começar.</p></div>
+        <div class="step rv" style="--d:900"><div class="dot">02</div><h3>Execução precisa</h3><p>Acompanhamento diário, registrado no RDO, com controle de qualidade em todas as etapas.</p></div>
+        <div class="step rv" style="--d:1300"><div class="dot">03</div><h3>Entrega e pós-obra</h3><p>Finalização no prazo e acompanhamento depois da entrega das chaves.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RDO -->
+<section class="slide dark">
+  <div class="rdo">
+    <div class="col">
+      <div class="eyebrow rv">Transparência · RDO</div>
+      <h2 class="rv" style="--d:100;font-size:66px">Sua obra no celular, todos os dias</h2>
+      <div class="bar" style="--d:200"></div>
+      <p class="lead rv" style="--d:260">Com o Relatório Diário de Obra, tudo o que acontece no canteiro fica registrado e disponível para você, sem precisar ir até lá.</p>
+      <div class="feats">
+        <div class="feat rv" style="--d:400"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 16V10M11 16V5M16 16v-8"/></svg></span><p>Progresso de cada etapa, em percentual</p></div>
+        <div class="feat rv" style="--d:480"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><p>Calendário com os dias de RDO e o clima</p></div>
+        <div class="feat rv" style="--d:560"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg></span><p>Fotos do diário por data e por etapa</p></div>
+        <div class="feat rv" style="--d:640"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/></svg></span><p>Serviços e observações da equipe</p></div>
+      </div>
+    </div>
+    <div class="phones">
+      <div class="phone side" style="--ry:22deg;--tz:-140px;--x:-10px;--d:350;left:0;top:120px"><div class="scr">
+<div class="ap-top"><span>‹</span><b>Novembro 2026</b><span>›</span></div>
+<p class="ap-sub">Dias marcados têm registro de RDO — toque para ver.</p>
+<div class="ap-wk"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
+<div class="ap-cal"><div class="rdo-d"><span>1</span></div><div class="rdo-d"><span>2</span></div><div class="rdo-d on" style="--k:3"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg><span>3</span></div><div class="rdo-d on rain" style="--k:4"><svg viewBox="0 0 24 24"><path d="M7 14h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 2A3 3 0 0 0 7 14z"/><path d="M9 17l-1 3M13 17l-1 3M17 17l-1 3"/></svg><span>4</span></div><div class="rdo-d"><span>5</span></div><div class="rdo-d on" style="--k:6"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg><span>6</span></div><div class="rdo-d"><span>7</span></div><div class="rdo-d"><span>8</span></div><div class="rdo-d on" style="--k:9"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg><span>9</span></div><div class="rdo-d on" style="--k:10"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg><span>10</span></div><div class="rdo-d on" style="--k:11"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 2A3 3 0 0 0 7 18z"/></svg><span>11</span></div><div class="rdo-d"><span>12</span></div><div class="rdo-d on" style="--k:13"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg><span>13</span></div><div class="rdo-d"><span>14</span></div><div class="rdo-d"><span>15</span></div><div class="rdo-d on" style="--k:16"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg><span>16</span></div><div class="rdo-d on sel" style="--k:17"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg><span>17</span></div><div class="rdo-d"><span>18</span></div><div class="rdo-d"><span>19</span></div><div class="rdo-d"><span>20</span></div><div class="rdo-d"><span>21</span></div><div class="rdo-d"><span>22</span></div><div class="rdo-d"><span>23</span></div><div class="rdo-d"><span>24</span></div><div class="rdo-d"><span>25</span></div><div class="rdo-d"><span>26</span></div><div class="rdo-d"><span>27</span></div><div class="rdo-d"><span>28</span></div><div class="rdo-d"><span>29</span></div><div class="rdo-d"><span>30</span></div></div>
+<div class="ap-rdoh"><b>RDO nº 43 — 17/11</b><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg> Ensolarado</span></div>
+<div class="ap-ph2"><img src="../img/ap-bf572f0d89.jpg" alt=""><img src="../img/ap-0b6554c778.jpg" alt=""></div>
+</div></div>
+      <div class="phone side" style="--ry:-22deg;--tz:-140px;--x:10px;--d:500;right:0;top:120px"><div class="scr">
+<div class="ap-top"><span>‹</span><b>Diário de Obra</b><span></span></div>
+<div class="ap-rdoh" style="margin-top:6px"><b>RDO nº 43 — 17/11/2026</b><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg> Ensolarado</span></div>
+<p class="ap-tag">Paredes e Painéis · 60%</p>
+<div class="ap-grid">
+<img src="../img/ap-bf572f0d89.jpg" alt="" style="--k:1"><img src="../img/ap-0b6554c778.jpg" alt="" style="--k:2">
+<img src="../img/ap-7f5073ffaf.jpg" alt="" style="--k:3"><img src="../img/ap-37bd7c3a1e.jpg" alt="" style="--k:4">
+<img src="../img/ap-1cfeef0e8e.jpg" alt="" style="--k:5">
+</div>
+</div></div>
+      <div class="phone main" style="--ry:0deg;--tz:0px;--x:0px;--d:200;left:260px;top:20px"><div class="scr">
+<div class="ap-nav"><img src="../img/ap-a945857592.png" alt="Reis Engenharia"></div>
+<div class="ap-body">
+<img class="ap-hero" src="../img/ap-3ff855ae5b.jpg" alt="Projeto da casa">
+<div class="ap-card"><div class="ap-row"><b class="ap-name">Sua obra</b><span class="ap-pill">Em andamento</span></div><p class="ap-mut">006 · Cliente Reis Engenharia</p></div>
+<div class="ap-card"><div class="ap-row"><span>Progresso geral da obra</span><b>25%</b></div><div class="ap-bar g"><i style="width:25%"></i></div>
+<div class="ap-3"><div><span>Início</span><b>02/09/2026</b></div><div><span>Previsão</span><b>02/09/2027</b></div><div><span>Dias corridos</span><b>83</b></div></div></div>
+<div class="ap-card"><b class="ap-h">Etapas</b><div class="ap-st" style="--k:0"><div class="ap-stl"><span>Instalações iniciais</span><span>100%</span></div><div class="ap-bar"><i style="width:100%"></i></div></div><div class="ap-st" style="--k:1"><div class="ap-stl"><span>Infraestrutura</span><span>100%</span></div><div class="ap-bar"><i style="width:100%"></i></div></div><div class="ap-st" style="--k:2"><div class="ap-stl"><span>Paredes e Painéis</span><span>60%</span></div><div class="ap-bar"><i style="width:60%"></i></div></div><div class="ap-st" style="--k:3"><div class="ap-stl"><span>Supraestrutura</span><span>43%</span></div><div class="ap-bar"><i style="width:43%"></i></div></div><div class="ap-st" style="--k:4"><div class="ap-stl"><span>Impermeabilizações</span><span>30%</span></div><div class="ap-bar"><i style="width:30%"></i></div></div><div class="ap-st" style="--k:5"><div class="ap-stl"><span>Instalações elétricas</span><span>15%</span></div><div class="ap-bar"><i style="width:15%"></i></div></div><div class="ap-st" style="--k:6"><div class="ap-stl"><span>Instalações hidráulicas</span><span>14%</span></div><div class="ap-bar"><i style="width:14%"></i></div></div><div class="ap-st" style="--k:7"><div class="ap-stl"><span>Laje</span><span>0%</span></div><div class="ap-bar"><i style="width:0%"></i></div></div></div>
+</div></div></div>
+      <div class="toast" style="left:150px;top:640px"><span class="ok"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><div><b>Novo RDO publicado</b><span>Fotos e serviços de hoje</span></div></div>
+    </div>
+  </div>
+  <aside>Se der, abrir o app no celular e mostrar uma obra em andamento ao vivo.</aside>
+</section>
+
+<!-- 05 RESPONSÁVEL TÉCNICO -->
+<section class="slide dark">
+  <div class="rt">
+    <div class="portrait">
+      <svg viewBox="0 0 520 520" aria-hidden="true"><circle class="ring" cx="260" cy="260" r="254" transform="rotate(-90 260 260)"/></svg>
+      <div class="ph"><img src="../img/ap-550fa4be71.jpg" alt="Jeferson Reis da Silva"></div>
+    </div>
+    <div class="col">
+      <div class="eyebrow rv" style="--d:200">Responsável técnico</div>
+      <h2 class="rv" style="--d:320" >Jeferson Reis<br>da Silva</h2>
+      <div class="role rv" style="--d:440">Engenheiro civil · CREA-RS 236502</div>
+      <div class="bar" style="--d:540"></div>
+      <p class="lead rv" style="--d:640">Cada fase da sua obra acompanhada por engenheiro, do estudo inicial ao pós-obra.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 BOAS PRÁTICAS -->
+<section class="slide tealbg">
+  <div class="statement">
+    <div>
+      <div class="eyebrow rv">Proposta comercial</div>
+      <h2 class="rv" style="--d:120;margin-top:28px">Boas práticas para sua nova casa.</h2>
+      <p class="rv" style="--d:300">A Reis Engenharia cuida de cada detalhe para a sua obra sair com excelência: impermeabilização, armaduras e estrutura, tudo com controle e dentro das normas técnicas.</p>
+    </div>
+    <div class="ph" style="--d:250;height:780px;border-radius:20px"><img src="../img/ap-3aea8ce23a.jpg" alt="Projeto de residência"></div>
+  </div>
+</section>
+
+<!-- 07 ETAPAS -->
+<section class="slide dark">
+  <div style="position:absolute;left:128px;right:128px;top:120px">
+    <div class="eyebrow rv">Etapas da obra</div>
+    <h2 class="rv" style="--d:100">Da fundação à entrega das chaves</h2>
+    <div class="stages">
+      <div class="chip rv" style="--d:200"><span class="n">01</span><span class="nm">Fundações</span></div>
+      <div class="chip rv" style="--d:250"><span class="n">02</span><span class="nm">Alvenaria</span></div>
+      <div class="chip rv" style="--d:300"><span class="n">03</span><span class="nm">Laje</span></div>
+      <div class="chip rv" style="--d:350"><span class="n">04</span><span class="nm">Impermeabilização</span></div>
+      <div class="chip rv" style="--d:400"><span class="n">05</span><span class="nm">Rebocos</span></div>
+      <div class="chip rv" style="--d:450"><span class="n">06</span><span class="nm">Cobertura e telhas</span></div>
+      <div class="chip rv" style="--d:500"><span class="n">07</span><span class="nm">Pré-instalações</span></div>
+      <div class="chip rv" style="--d:550"><span class="n">08</span><span class="nm">Gesso e massa corrida</span></div>
+      <div class="chip rv" style="--d:600"><span class="n">09</span><span class="nm">Revestimentos</span></div>
+      <div class="chip rv" style="--d:650"><span class="n">10</span><span class="nm">Rodapés e pintura</span></div>
+      <div class="chip rv" style="--d:700"><span class="n">11</span><span class="nm">Esquadrias</span></div>
+      <div class="chip rv" style="--d:750"><span class="n">12</span><span class="nm">Hidrossanitárias e louças</span></div>
+      <div class="chip rv" style="--d:800"><span class="n">13</span><span class="nm">Instalações elétricas</span></div>
+      <div class="chip end rv" style="--d:900"><span class="n">✓</span><span class="nm">Entrega e acompanhamento pós-obra</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 FUNDAÇÕES -->
+<section class="slide dark">
+  <div class="split">
+    <div class="col">
+      <div class="eyebrow rv"><span class="n">01</span>Estrutura</div>
+      <h2 class="rv" style="--d:100">Fundações</h2>
+      <div class="bar" style="--d:200"></div>
+      <ul class="ticks">
+        <li class="rv" style="--d:250">Marcação da obra</li>
+        <li class="rv" style="--d:320">Marcação e execução das microestacas</li>
+        <li class="rv" style="--d:390">Vigamento baldrame</li>
+        <li class="rv" style="--d:460">Concreto com aditivo impermeabilizante</li>
+        <li class="rv" style="--d:530">Fundações impermeabilizadas com argamassa polimérica</li>
+        <li class="rv" style="--d:600">Reaterro para o contrapiso<span class="muted">Aqui passam o esgoto e as tubulações elétricas que vão pelo solo.</span></li>
+      </ul>
+    </div>
+    <div class="mosaic" style="grid-template-columns:1fr 1fr 1fr">
+      <div class="ph" style="--d:300"><img src="../img/ap-d1f47321fb.jpg" alt="Terreno preparado"></div>
+      <div class="ph" style="--d:420"><img src="../img/ap-7a906b75d8.jpg" alt="Vigas baldrame"></div>
+      <div class="ph" style="--d:540"><img src="../img/ap-196ff8964f.jpg" alt="Formas da fundação"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 ALVENARIA -->
+<section class="slide dark">
+  <div class="split">
+    <div class="col">
+      <div class="eyebrow rv"><span class="n">02</span>Estrutura</div>
+      <h2 class="rv" style="--d:100">Alvenaria</h2>
+      <div class="bar" style="--d:200"></div>
+      <p class="rv" style="--d:260">A obra pode ser em alvenaria de vedação com estrutura de concreto armado, ou em alvenaria estrutural.</p>
+      <div class="callout rv" style="--d:420">
+        <div class="tag">Alvenaria estrutural</div>
+        <p>Os blocos suportam toda a carga da estrutura. O sistema gera menos resíduos e dá mais velocidade à obra.</p>
+      </div>
+    </div>
+    <div class="mosaic" style="grid-template-columns:1fr 1fr 1fr;grid-template-rows:1.15fr 1fr">
+      <div class="ph" style="--d:300;grid-column:1/4"><img src="../img/ap-01c2a93b96.jpg" alt="Alvenaria estrutural em execução"></div>
+      <div class="ph" style="--d:450"><img src="../img/ap-1ea140cee4.jpg" alt="Paredes em bloco cerâmico"></div>
+      <div class="ph" style="--d:550"><img src="../img/ap-1428aa5e04.jpg" alt="Paredes em bloco cerâmico"></div>
+      <div class="ph" style="--d:650"><img src="../img/ap-bea3a9a387.jpg" alt="Detalhe de alvenaria"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 LAJE -->
+<section class="slide dark">
+  <div class="split rev">
+    <div class="mosaic" style="grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr">
+      <div class="ph" style="--d:300"><img src="../img/ap-65c817caa2.jpg" alt="Laje protendida montada"></div>
+      <div class="ph" style="--d:400"><img src="../img/ap-2d1f63311c.jpg" alt="Escoramento da laje"></div>
+      <div class="ph" style="--d:500"><img src="../img/ap-af19f9b2ce.jpg" alt="Concretagem da laje"></div>
+      <div class="ph" style="--d:600"><img src="../img/ap-e3cf69e30a.jpg" alt="Acabamento do concreto"></div>
+    </div>
+    <div class="col">
+      <div class="eyebrow rv"><span class="n">03</span>Estrutura</div>
+      <h2 class="rv" style="--d:100">Laje</h2>
+      <div class="bar" style="--d:200"></div>
+      <ul class="ticks">
+        <li class="rv" style="--d:280">Lajes protendidas certificadas pelas normas técnicas</li>
+        <li class="rv" style="--d:380">Concreto usinado, com a resistência indicada no projeto estrutural</li>
+      </ul>
+      <div class="callout rv" style="--d:500">
+        <div class="tag">Fornecedores</div>
+        <p>Cerâmica Kaspary ou Construrohr.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 IMPERMEABILIZAÇÃO -->
+<section class="slide light">
+  <div class="split">
+    <div class="col">
+      <div class="eyebrow rv"><span class="n">04</span>Proteção</div>
+      <h2 class="rv" style="--d:100;font-size:62px">Impermeabilização</h2>
+      <div class="bar" style="--d:200"></div>
+      <p class="rv" style="--d:260">Argamassa polimérica aplicada em demãos cruzadas, conforme o fabricante, em todo o perímetro da edificação.</p>
+      <div class="callout rv" style="--d:420">
+        <div class="big"><span data-count="0.60" data-dec="2">0,60</span> m</div>
+        <p>de altura, nos dois lados das paredes.</p>
+      </div>
+    </div>
+    <div class="mosaic" style="grid-template-columns:1fr;grid-template-rows:1fr 1fr">
+      <div class="ph" style="--d:300"><img src="../img/ap-c1a4050e70.jpg" alt="Aplicação de argamassa polimérica"></div>
+      <div class="ph" style="--d:450"><img src="../img/ap-4fa51da196.png" alt="Demãos cruzadas sobre bloco"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 REBOCOS -->
+<section class="slide dark">
+  <div class="split">
+    <div class="col">
+      <div class="eyebrow rv"><span class="n">05</span>Proteção</div>
+      <h2 class="rv" style="--d:100">Rebocos</h2>
+      <div class="bar" style="--d:200"></div>
+      <ul class="ticks">
+        <li class="rv" style="--d:280">Chapisco em todas as paredes antes do reboco</li>
+        <li class="rv" style="--d:380">Argamassa com aditivos impermeabilizantes e plastificantes<span class="muted">Melhor trabalhabilidade e mais proteção contra umidade ascendente ou externa.</span></li>
+      </ul>
+    </div>
+    <div class="mosaic" style="grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr">
+      <div class="ph" style="--d:300;grid-row:1/3"><img src="../img/ap-a39e97e0b0.jpg" alt="Ambiente rebocado"></div>
+      <div class="ph" style="--d:430"><img src="../img/ap-9f340108e7.jpg" alt="Parede chapiscada com tubulações"></div>
+      <div class="ph" style="--d:560"><img src="../img/ap-27d4312d35.jpg" alt="Reboco externo"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 COBERTURA -->
+<section class="slide dark">
+  <div class="split rev">
+    <div class="mosaic" style="grid-template-columns:1fr 1fr">
+      <div class="ph" style="--d:300"><img src="../img/ap-8936093417.jpg" alt="Madeiramento e telhas cerâmicas"></div>
+      <div class="ph" style="--d:450"><img src="../img/ap-7d1d5e943e.jpg" alt="Beiral com madeiramento aparente"></div>
+    </div>
+    <div class="col">
+      <div class="eyebrow rv"><span class="n">06</span>Cobertura</div>
+      <h2 class="rv" style="--d:100">Madeiramento</h2>
+      <div class="bar" style="--d:200"></div>
+      <ul class="ticks">
+        <li class="rv" style="--d:280">Madeiramento interno em eucalipto</li>
+        <li class="rv" style="--d:380">Madeiramento aparente em pinus tratado<span class="muted">Ótimo custo-benefício, peças mais retas e parelhas, com tratamento contra cupins.</span></li>
+      </ul>
+      <div class="callout rv" style="--d:500">
+        <div class="big"><span data-count="10">10</span> anos</div>
+        <p>de garantia mínima contra cupins no pinus tratado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 TELHAS -->
+<section class="slide light">
+  <div style="position:absolute;left:128px;right:128px;top:120px;bottom:150px;display:flex;flex-direction:column">
+    <div class="eyebrow rv"><span class="n">06</span>Cobertura</div>
+    <h2 class="rv" style="--d:100">Telhas, conforme o projeto</h2>
+    <div class="duo">
+      <div class="pane rv" style="--d:250">
+        <h3><span class="tag">Telhado aparente</span></h3>
+        <p>Telha portuguesa cerâmica, com opções de cor.</p>
+        <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:18px;flex:1;min-height:0">
+          <div class="ph" style="--d:350"><img src="../img/ap-4ebf8be809.jpg" alt="Telhado em telha portuguesa"></div>
+          <div class="ph contain" style="--d:450"><img src="../img/ap-48d15a6de3.jpg" alt="Cartela de cores das telhas"></div>
+        </div>
+      </div>
+      <div class="pane rv" style="--d:400">
+        <h3><span class="tag">Platibanda</span></h3>
+        <p>Telha galvalume, escondida pela platibanda.</p>
+        <div class="ph" style="--d:550"><img src="../img/ap-c76de7a37f.jpg" alt="Cobertura em telha galvalume"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 PRÉ-INSTALAÇÕES -->
+<section class="slide dark">
+  <div class="split">
+    <div class="col">
+      <div class="eyebrow rv"><span class="n">07</span>Infraestrutura</div>
+      <h2 class="rv" style="--d:100">Pré-instalações</h2>
+      <div class="bar" style="--d:200"></div>
+      <p class="rv" style="--d:260">Todas as tubulações ficam prontas, para instalar depois sem quebrar parede. Os pontos são definidos nos projetos complementares.</p>
+      <div class="chips">
+        <span class="rv" style="--d:380">Ar-condicionado</span>
+        <span class="rv" style="--d:460">Energia solar</span>
+        <span class="rv" style="--d:540">Câmeras</span>
+        <span class="rv" style="--d:620">Internet</span>
+      </div>
+    </div>
+    <div class="mosaic"><div class="ph" style="--d:300"><img src="../img/ap-94c5c84a31.jpg" alt="Ponto de ar-condicionado embutido"></div></div>
+  </div>
+</section>
+
+<!-- 16 GESSO E MASSA -->
+<section class="slide light">
+  <div style="position:absolute;left:128px;right:128px;top:120px;bottom:150px;display:flex;flex-direction:column">
+    <div class="eyebrow rv"><span class="n">08</span>Acabamento interno</div>
+    <h2 class="rv" style="--d:100">Gesso e massa corrida</h2>
+    <div class="duo">
+      <div class="pane rv" style="--d:250">
+        <h3>Forro de gesso</h3>
+        <p>Gesso convencional nos tetos internos, em placas, com acabamento nos cantos negativos.</p>
+        <div class="ph" style="--d:350"><img src="../img/ap-e57d80461c.jpg" alt="Forro de gesso em execução"></div>
+      </div>
+      <div class="pane rv" style="--d:400">
+        <h3>Emassamento</h3>
+        <p>Massa corrida ou finalizadora em todas as paredes internas: acabamento liso e fácil de manter.</p>
+        <div class="ph" style="--d:500"><img src="../img/ap-6af03eb1bd.jpg" alt="Paredes emassadas"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 REVESTIMENTOS -->
+<section class="slide dark">
+  <div class="split">
+    <div class="col">
+      <div class="eyebrow rv"><span class="n">09</span>Acabamento</div>
+      <h2 class="rv" style="--d:100">Revestimentos</h2>
+      <div class="bar" style="--d:200"></div>
+      <ul class="ticks">
+        <li class="rv" style="--d:260">Banheiros revestidos até o teto, com nicho e LED embutido</li>
+        <li class="rv" style="--d:340">Cozinha e lavanderia: paredes molhadas até o teto</li>
+        <li class="rv" style="--d:420">Churrasqueira revestida</li>
+      </ul>
+      <div class="callout rv" style="--d:520">
+        <div class="big">R$ <span data-count="100">100</span>/m²</div>
+        <p>cobertos pela empresa em cerâmica, porcelanato ou laminado. O cliente escolhe e, se optar por um mais caro, paga só a diferença.</p>
+      </div>
+      <p class="small muted rv" style="--d:640;margin-top:18px">Não inclusos: revestimentos de fachada e pedras naturais.</p>
+    </div>
+    <div class="mosaic" style="grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr">
+      <div class="ph" style="--d:300;grid-row:1/3"><img src="../img/ap-e4c9ced4c3.jpg" alt="Cozinha revestida"></div>
+      <div class="ph" style="--d:430"><img src="../img/ap-d288e142e5.jpg" alt="Banheiro revestido até o teto"></div>
+      <div class="ph" style="--d:560"><img src="../img/ap-6bbc6204d6.jpg" alt="Sala com porcelanato"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 18 RODAPÉS E PINTURA -->
+<section class="slide dark">
+  <div class="split rev">
+    <div class="mosaic" style="grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr">
+      <div class="ph" style="--d:300;grid-column:1/3"><img src="../img/ap-f88bb7147e.jpg" alt="Rodapé branco em poliestireno"></div>
+      <div class="ph" style="--d:430"><img src="../img/ap-0ed9819dca.jpg" alt="Fachada pintada"></div>
+      <div class="ph" style="--d:560"><img src="../img/ap-b17fcd2d94.jpg" alt="Pintura externa"></div>
+    </div>
+    <div class="col">
+      <div class="eyebrow rv"><span class="n">10</span>Acabamento</div>
+      <h2 class="rv" style="--d:100">Rodapés e pintura</h2>
+      <div class="bar" style="--d:200"></div>
+      <ul class="ticks">
+        <li class="rv" style="--d:260">Rodapés em poliestireno branco, até 7 cm<span class="muted">Ou no mesmo revestimento do piso.</span></li>
+        <li class="rv" style="--d:340">Tinta acrílica fosca por dentro, emborrachada por fora</li>
+        <li class="rv" style="--d:420">Linha Premium, direto da indústria, com garantia</li>
+        <li class="rv" style="--d:500">Cores à escolha do cliente</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 19 ESQUADRIAS -->
+<section class="slide light">
+  <div class="split">
+    <div class="col">
+      <div class="eyebrow rv"><span class="n">11</span>Esquadrias</div>
+      <h2 class="rv" style="--d:100">Portas e janelas</h2>
+      <div class="bar" style="--d:200"></div>
+      <ul class="ticks">
+        <li class="rv" style="--d:260">Externas em alumínio branco, preto ou amadeirado<span class="muted">Persiana nos quartos; porta frontal pode ser pivotante.</span></li>
+        <li class="rv" style="--d:340">Internas laminadas: branco, carvalho, jequitibá ou preto<span class="muted">A porta preta altera o valor.</span></li>
+      </ul>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px">
+        <div class="callout rv" style="--d:460;margin-top:0"><div class="big" style="font-size:52px">R$ <span data-count="3000" data-sep="1">3.000</span></div><p>porta frontal</p></div>
+        <div class="callout rv" style="--d:560;margin-top:0"><div class="big" style="font-size:52px">R$ <span data-count="750">750</span></div><p>por porta interna</p></div>
+      </div>
+    </div>
+    <div class="mosaic" style="grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr">
+      <div class="ph" style="--d:300;grid-row:1/3"><img src="../img/ap-f7510d4b8d.jpg" alt="Fachada com esquadrias pretas"></div>
+      <div class="ph" style="--d:430"><img src="../img/ap-71e07054e4.jpg" alt="Esquadrias de alumínio"></div>
+      <div class="ph" style="--d:560"><img src="../img/ap-a97c781a17.jpg" alt="Porta interna laminada"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 20 HIDROSSANITÁRIAS -->
+<section class="slide dark">
+  <div class="split">
+    <div class="col">
+      <div class="eyebrow rv"><span class="n">12</span>Instalações</div>
+      <h2 class="rv" style="--d:100">Hidrossanitárias e louças</h2>
+      <div class="bar" style="--d:200"></div>
+      <ul class="ticks">
+        <li class="rv" style="--d:260">Tanques sépticos conforme o projeto aprovado</li>
+        <li class="rv" style="--d:340">Reservatório de água</li>
+        <li class="rv" style="--d:420">Pontos de água fria e água quente</li>
+        <li class="rv" style="--d:500">Bacias monobloco com caixa acoplada Tubrax<span class="muted">Valor aproximado de R$ 650,00.</span></li>
+      </ul>
+    </div>
+    <div class="mosaic" style="grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr">
+      <div class="ph" style="--d:300"><img src="../img/ap-36107245f3.jpg" alt="Instalação de tanques sépticos"></div>
+      <div class="ph contain" style="--d:430;grid-row:1/3"><img src="../img/ap-1c3821b86f.jpg" alt="Bacia monobloco"></div>
+      <div class="ph" style="--d:560"><img src="../img/ap-ff768cf989.jpg" alt="Tanques sépticos"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 21 ELÉTRICA -->
+<section class="slide dark">
+  <div class="split rev">
+    <div class="mosaic" style="grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr">
+      <div class="ph" style="--d:300;grid-row:1/3"><img src="../img/ap-a95e007e5a.jpg" alt="Sala com iluminação"></div>
+      <div class="ph contain" style="--d:430"><img src="../img/ap-0f616c19bc.jpg" alt="Quadro de disjuntores"></div>
+      <div class="ph" style="--d:560"><img src="../img/ap-5aa77f1f6c.png" alt="Tomada linha Liz"></div>
+    </div>
+    <div class="col">
+      <div class="eyebrow rv"><span class="n">13</span>Instalações</div>
+      <h2 class="rv" style="--d:100">Instalações elétricas</h2>
+      <div class="bar" style="--d:200"></div>
+      <ul class="ticks">
+        <li class="rv" style="--d:260">Cabos Sil ou Corfio, conforme o projeto elétrico</li>
+        <li class="rv" style="--d:330">Quadro de disjuntores com circuitos separados</li>
+        <li class="rv" style="--d:400">Tomadas e interruptores linha Liz (Tramontina)</li>
+        <li class="rv" style="--d:470">Espera de neutro para tomadas e interruptores inteligentes</li>
+        <li class="rv" style="--d:540">Até 4 pontos por ambiente<span class="muted">Pontos adicionais negociáveis. Luminárias não inclusas.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 22 RESUMO -->
+<section class="slide light">
+  <div class="split" style="grid-template-columns:600px 1fr">
+    <div class="col">
+      <div class="eyebrow rv">Padrão de entrega</div>
+      <h2 class="rv" style="--d:100">O que está coberto</h2>
+      <div class="bar" style="--d:200"></div>
+      <p class="lead rv" style="--d:280">Você escolhe os acabamentos. Se optar por algo acima do valor coberto, paga apenas a diferença.</p>
+    </div>
+    <div class="col">
+      <table class="cov">
+        <tr style="animation-delay:300ms"><td>Revestimentos</td><td><b>até R$ 100,00/m²</b></td></tr>
+        <tr style="animation-delay:380ms"><td>Porta externa frontal</td><td><b>até R$ 3.000,00</b></td></tr>
+        <tr style="animation-delay:460ms"><td>Portas internas</td><td><b>até R$ 750,00</b> cada</td></tr>
+        <tr style="animation-delay:540ms"><td>Bacias sanitárias</td><td>Monobloco Tubrax, <b>aprox. R$ 650,00</b></td></tr>
+        <tr style="animation-delay:620ms"><td>Rodapés</td><td>Poliestireno branco, <b>até 7 cm</b></td></tr>
+        <tr style="animation-delay:700ms"><td>Pontos elétricos</td><td><b>até 4</b> por ambiente</td></tr>
+        <tr style="animation-delay:780ms"><td>Luminárias</td><td>Não inclusas</td></tr>
+        <tr style="animation-delay:860ms"><td>Fachada e pedras naturais</td><td>Não inclusos</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 23 OBRAS 1 -->
+<section class="slide dark">
+  <div class="headrow"><div><div class="eyebrow rv">Portfólio</div><h2 class="rv" style="--d:100">Obras executadas</h2></div></div>
+  <div class="gallery" style="grid-template-columns:1.25fr 1fr 1fr 1fr">
+    <div class="ph" style="--d:200"><img src="../img/ap-40e70dced9.jpg" alt="Residência com garagem coberta"></div>
+    <div class="ph" style="--d:320"><img src="../img/ap-0514d93764.jpg" alt="Fachada com jardim"></div>
+    <div class="ph" style="--d:440"><img src="../img/ap-fe30fc247a.jpg" alt="Sobrado"></div>
+    <div class="ph" style="--d:560"><img src="../img/ap-221da8d62c.jpg" alt="Sobrado com revestimento em pedra"></div>
+  </div>
+</section>
+
+<!-- 24 OBRAS 2 -->
+<section class="slide dark">
+  <div class="headrow"><div><div class="eyebrow rv">Portfólio</div><h2 class="rv" style="--d:100">Obras executadas</h2></div></div>
+  <div class="gallery" style="grid-template-columns:1.5fr 1fr 1fr;grid-template-rows:1fr 1fr">
+    <div class="ph" style="--d:200"><img src="../img/ap-cc0e567291.jpg" alt="Fachada com painel amadeirado"></div>
+    <div class="ph" style="--d:320;grid-row:1/3"><img src="../img/ap-98ee540b2f.jpg" alt="Sala com pé-direito duplo"></div>
+    <div class="ph" style="--d:440;grid-row:1/3"><img src="../img/ap-92a483f1f6.jpg" alt="Sobrado concluído"></div>
+    <div class="ph" style="--d:560"><img src="../img/ap-aa35ee621c.jpg" alt="Sobrado com garagem"></div>
+  </div>
+</section>
+
+<!-- 25 CONTATO -->
+<section class="slide dark nofoot">
+  <div class="contact">
+    <div class="col" style="align-items:flex-start">
+      <img class="rv fade" src="../img/ap-a945857592.png" alt="Reis Engenharia & Construções" style="width:520px">
+      <h2 class="rv" style="--d:250;margin-top:64px;font-size:64px">Vamos construir<br><span class="t">a sua casa?</span></h2>
+    </div>
+    <div class="vline"></div>
+    <div class="col">
+      <div class="clist">
+        <div class="ci rv" style="--d:300"><span class="ic"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>(51) 98151-9380</div>
+        <div class="ci rv" style="--d:380"><span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></span>@reisengenharia_rs</div>
+        <div class="ci rv" style="--d:460"><span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span>eng.jefersonreis@gmail.com</div>
+      </div>
+      <div class="qr rv" style="--d:640"><img src="../img/ap-5fe56b927e.jpg" alt="QR code de contato"></div>
+    </div>
+  </div>
+</section>
+
+</div></div>
+
+<button class="navbtn l" aria-label="Slide anterior">‹</button>
+<button class="navbtn r" aria-label="Próximo slide">›</button>
+<div class="progress" id="progress"></div>
+<div class="hint" id="hint">← → navegar · F tela cheia</div>
+
+<script>
+(function(){
+  const stage=document.getElementById('stage');
+  const slides=[...stage.querySelectorAll('.slide')];
+  const total=slides.length;
+  const logo=document.querySelector('.cover .logo').getAttribute('src');
+  const pad=n=>String(n).padStart(2,'0');
+  slides.forEach((s,i)=>{
+    s.querySelectorAll('aside').forEach(a=>a.remove());
+    if(s.classList.contains('nofoot'))return;
+    const f=document.createElement('div');f.className='foot';
+    f.innerHTML='<div class="brand"><img src="'+logo+'" alt="">Reis Engenharia e Construções</div><div class="pg"><b>'+pad(i+1)+'</b> / '+pad(total)+'</div>';
+    s.appendChild(f);
+  });
+  function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='scale('+k+')';}
+  addEventListener('resize',fit);fit();
+
+  function countUp(s){
+    s.querySelectorAll('[data-count]').forEach(el=>{
+      const to=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0),sep=el.dataset.sep;
+      const fmt=v=>{let t=v.toFixed(dec).replace('.',',');if(sep)t=t.replace(/\B(?=(\d{3})+(?!\d))/g,'.');return t;};
+      const t0=performance.now()+500,dur=1400;
+      el.textContent=fmt(0);
+      (function tick(now){const p=Math.min(1,Math.max(0,(now-t0)/dur));const e=1-Math.pow(1-p,3);el.textContent=fmt(to*e);if(p<1)requestAnimationFrame(tick);})(performance.now());
+    });
+  }
+  let cur=-1;
+  function go(n){
+    n=Math.max(0,Math.min(total-1,n));if(n===cur)return;
+    slides.forEach((s,i)=>{s.classList.toggle('active',i===n);s.classList.toggle('before',i<n);});
+    cur=n;countUp(slides[n]);
+    document.getElementById('progress').style.width=((n+1)/total*100)+'%';
+    history.replaceState(null,'','#'+(n+1));
+  }
+  const next=()=>go(cur+1),prev=()=>go(cur-1);
+  addEventListener('keydown',e=>{
+    if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next();}
+    else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev();}
+    else if(e.key==='Home')go(0);else if(e.key==='End')go(total-1);
+    else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});}
+  });
+  document.querySelector('.navbtn.l').onclick=e=>{e.stopPropagation();prev();};
+  document.querySelector('.navbtn.r').onclick=e=>{e.stopPropagation();next();};
+  document.querySelector('.deck').addEventListener('click',e=>{(e.clientX<innerWidth*0.3)?prev():next();});
+  let tx=null;
+  addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+  addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)(dx<0?next:prev)();tx=null;});
+  let mt;addEventListener('mousemove',()=>{document.body.classList.add('mouse');clearTimeout(mt);mt=setTimeout(()=>document.body.classList.remove('mouse'),1800);});
+  const h=document.getElementById('hint');h.classList.add('show');setTimeout(()=>h.classList.remove('show'),3500);
+  const start=parseInt(location.hash.slice(1),10);
+  go(isNaN(start)?0:start-1);
+})();
+</script>
+</body>
+</html>
