@@ -417,6 +417,16 @@ ul.ticks li b{display:block}
 .av h3{font-size:28px;margin-bottom:6px}
 .av p{font-size:22px;color:var(--muted-l);line-height:1.4}
 
+/* materiais entregues */
+.mats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+.mt{background:#fff;border:1.5px solid #DDD8CC;border-radius:18px;padding:26px 30px 28px}
+.mt .hd{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.mt svg{width:48px;height:48px;flex:none;fill:none;stroke:var(--teal-d);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mt h3{font-size:28px}
+.mt ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.mt li{position:relative;padding-left:24px;font-size:22px;line-height:1.35;color:var(--muted-l)}
+.mt li::before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:2px;background:var(--teal-d);transform:rotate(45deg)}
+
 /* comparison table */
 table.cmp{width:100%;border-collapse:collapse;font-size:26px}
 table.cmp th{font-family:Montserrat;font-weight:700;font-size:26px;text-align:left;padding:0 18px 18px;color:var(--muted)}
@@ -982,6 +992,62 @@ body.mouse .navbtn{opacity:.8}
         <tr style="--i:4"><td>Precisão</td><td>Feita na obra</td><td>Industrial, no milímetro</td></tr>
         <tr style="--i:5"><td>Isolamento</td><td>Depende da espessura</td><td>EPS e manta em camadas</td></tr>
         <tr style="--i:6"><td>Instalações</td><td>Rasgos na parede</td><td>Por dentro dos painéis</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- MATERIAIS ENTREGUES -->
+<section class="slide light">
+  <div style="position:absolute;left:128px;right:128px;top:110px">
+    <div class="eyebrow rv">Padrão de entrega</div>
+    <h2 class="rv" style="--d:100">O que vai na sua casa</h2>
+    <div class="mats">
+      <div class="mt rv" style="--d:200"><div class="hd"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M12 3v18M3 12h18"/></svg><h3>Esquadrias</h3></div><ul>
+        <li>Janelas e portas externas em alumínio branco, preto ou amadeirado</li>
+        <li>Persiana nos quartos; porta frontal pode ser pivotante</li>
+        <li>Portas internas laminadas brancas</li></ul></div>
+      <div class="mt rv" style="--d:280"><div class="hd"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="15" height="6" rx="1.5"/><path d="M18 6h2.5v5H11v3"/><rect x="9.5" y="14" width="3" height="7" rx="1"/></svg><h3>Acabamentos</h3></div><ul>
+        <li>Rodapé de poliestireno branco, até 7 cm</li>
+        <li>Pisos e revestimentos à sua escolha, até R$ 100,00/m²</li>
+        <li>Juntas do gesso tratadas e pintura acrílica Premium</li></ul></div>
+      <div class="mt rv" style="--d:360"><div class="hd"><svg viewBox="0 0 24 24"><path d="M12 3C9 8 6 11 6 15a6 6 0 0 0 12 0c0-4-3-7-6-12z"/></svg><h3>Hidráulica</h3></div><ul>
+        <li>Água fria e quente, com a tubulação por dentro das paredes</li>
+        <li>Esgoto e pontos conforme o projeto</li>
+        <li>Bacias monobloco Tubrax com caixa acoplada</li></ul></div>
+      <div class="mt rv" style="--d:440"><div class="hd"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M4 13h16M8 9V5h8v4"/></svg><h3>Saneamento</h3></div><ul>
+        <li>Fossa e filtro conforme o projeto aprovado</li>
+        <li>Reservatório de água</li></ul></div>
+      <div class="mt rv" style="--d:520"><div class="hd"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><h3>Elétrica</h3></div><ul>
+        <li>Cabos Sil ou Corfio e quadro com circuitos separados</li>
+        <li>Tomadas e interruptores linha Liz (Tramontina)</li>
+        <li>Até 4 pontos por ambiente, com espera de neutro</li></ul></div>
+      <div class="mt rv" style="--d:600"><div class="hd"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M9 14l2 2 4-4"/></svg><h3>Entrega</h3></div><ul>
+        <li>Projeto e execução com ART do engenheiro</li>
+        <li>Entrega das chaves e acompanhamento pós-obra</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE ESTÁ COBERTO -->
+<section class="slide light">
+  <div class="split" style="grid-template-columns:600px 1fr">
+    <div class="col">
+      <div class="eyebrow rv">Padrão de entrega</div>
+      <h2 class="rv" style="--d:100">O que está coberto</h2>
+      <div class="bar" style="--d:200"></div>
+      <p class="lead rv" style="--d:280">Você escolhe os acabamentos. Se optar por algo acima do valor coberto, paga apenas a diferença.</p>
+    </div>
+    <div class="col">
+      <table class="cov">
+        <tr style="animation-delay:300ms"><td>Pisos e revestimentos</td><td><b>até R$ 100,00/m²</b></td></tr>
+        <tr style="animation-delay:380ms"><td>Porta externa frontal</td><td><b>até R$ 3.000,00</b></td></tr>
+        <tr style="animation-delay:460ms"><td>Portas internas</td><td>Brancas, <b>até R$ 750,00</b> cada</td></tr>
+        <tr style="animation-delay:540ms"><td>Bacias sanitárias</td><td>Monobloco Tubrax, <b>aprox. R$ 650,00</b></td></tr>
+        <tr style="animation-delay:620ms"><td>Rodapés</td><td>Poliestireno branco, <b>até 7 cm</b></td></tr>
+        <tr style="animation-delay:700ms"><td>Pontos elétricos</td><td><b>até 4</b> por ambiente</td></tr>
+        <tr style="animation-delay:780ms"><td>Luminárias</td><td>Não inclusas</td></tr>
+        <tr style="animation-delay:860ms"><td>Pedras na fachada</td><td>Não inclusos</td></tr>
       </table>
     </div>
   </div>
