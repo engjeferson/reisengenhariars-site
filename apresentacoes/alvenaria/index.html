@@ -273,6 +273,10 @@ table.cov tr td b{color:var(--text-l)}
 .hint.show{opacity:1}
 .navbtn{position:fixed;top:50%;width:56px;height:56px;margin-top:-28px;border-radius:50%;border:1px solid rgba(255,255,255,.15);background:rgba(10,16,38,.45);color:#fff;font-size:24px;cursor:pointer;opacity:0;transition:opacity .3s;z-index:5;backdrop-filter:blur(6px)}
 .navbtn.l{left:18px}.navbtn.r{right:18px}
+.homebtn{position:fixed;top:16px;left:16px;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(10,16,38,.35);color:#fff;cursor:pointer;opacity:.35;transition:opacity .3s;z-index:5;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+.homebtn:hover,.homebtn:focus-visible{opacity:.9}
+.homebtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.homebtn.hide{opacity:0;pointer-events:none}
 body.mouse .navbtn{opacity:.8}
 @media print{
   html,body{overflow:visible;height:auto;background:#fff}
@@ -280,7 +284,7 @@ body.mouse .navbtn{opacity:.8}
   .stage{transform:none!important;height:auto;overflow:visible;background:none}
   .slide{position:relative;opacity:1;visibility:visible;transform:none;width:1920px;height:1080px;page-break-after:always}
   .rv{opacity:1}
-  .progress,.hint,.navbtn{display:none}
+  .progress,.hint,.navbtn,.homebtn{display:none}
   @page{size:1920px 1080px;margin:0}
 }
 </style>
@@ -847,6 +851,7 @@ body.mouse .navbtn{opacity:.8}
 
 <button class="navbtn l" aria-label="Slide anterior">‹</button>
 <button class="navbtn r" aria-label="Próximo slide">›</button>
+<button class="homebtn hide" id="homebtn" aria-label="Voltar ao início" title="Voltar ao início"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.8V20h13V9.8"/></svg></button>
 <div class="progress" id="progress"></div>
 <div class="hint" id="hint">← → navegar · F tela cheia</div>
 
@@ -883,6 +888,7 @@ body.mouse .navbtn{opacity:.8}
     cur=n;countUp(slides[n]);
     document.getElementById('progress').style.width=((n+1)/total*100)+'%';
     history.replaceState(null,'','#'+(n+1));
+    document.getElementById('homebtn').classList.toggle('hide',n===0);
   }
   const next=()=>go(cur+1),prev=()=>go(cur-1);
   addEventListener('keydown',e=>{
@@ -893,6 +899,7 @@ body.mouse .navbtn{opacity:.8}
   });
   document.querySelector('.navbtn.l').onclick=e=>{e.stopPropagation();prev();};
   document.querySelector('.navbtn.r').onclick=e=>{e.stopPropagation();next();};
+  document.getElementById('homebtn').onclick=e=>{e.stopPropagation();go(0);};
   document.querySelector('.deck').addEventListener('click',e=>{(e.clientX<innerWidth*0.3)?prev():next();});
   let tx=null;
   addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
