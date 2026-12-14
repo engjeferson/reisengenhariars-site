@@ -132,7 +132,7 @@
   function renderContact() {
     return '' +
       '<div class="field"><label for="c_nome">Nome completo *</label><input id="c_nome" name="nome" autocomplete="name" placeholder="Como podemos te chamar?" value="' + esc(contact.nome) + '" required></div>' +
-      '<div class="field"><label for="c_whats">WhatsApp *</label><input id="c_whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(51) 99999-9999" value="' + esc(contact.whatsapp) + '" required></div>' +
+      '<div class="field"><label for="c_whats">WhatsApp com DDD (sem +55) *</label><input id="c_whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(51) 99999-9999" value="' + esc(contact.whatsapp) + '" required></div>' +
       '<div class="field"><label for="c_email">E-mail (opcional)</label><input id="c_email" name="email" type="email" autocomplete="email" placeholder="seu@email.com" value="' + esc(contact.email) + '"></div>' +
       '<div class="field"><label for="c_cidade">Cidade da obra *</label><input id="c_cidade" name="cidade" autocomplete="address-level2" placeholder="Onde você quer construir?" value="' + esc(contact.cidade) + '" required></div>' +
       '<div class="hp" aria-hidden="true"><label>Não preencha<input name="website" tabindex="-1" autocomplete="off"></label></div>' +
@@ -190,7 +190,9 @@
     if (fresh && stepComplete()) nextBtn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   });
   function maskPhone(v) {
-    var d = v.replace(/\D/g, '').slice(0, 11);
+    var d = v.replace(/\D/g, '');
+    if (d.length > 11 && d.indexOf('55') === 0) d = d.slice(2); // +55 digitado ou colado
+    d = d.slice(0, 11);
     if (!d) return '';
     var out = '(' + d.slice(0, 2);
     if (d.length > 2) out += ') ' + d.slice(2, d.length > 10 ? 7 : 6);
@@ -272,7 +274,8 @@
     if (digits.length > 11 && digits.indexOf('55') === 0) digits = digits.slice(2);
 
     if (contact.nome.length < 2) return showError('Informe seu nome.');
-    if (digits.length < 10 || digits.length > 11) return showError('Informe um WhatsApp válido com DDD.');
+    if (digits.length === 10) return showError('Falta o 9 do celular? Use o formato (DDD) 9XXXX-XXXX.');
+    if (digits.length !== 11 || !/^[1-9][1-9]9/.test(digits)) return showError('Informe um WhatsApp válido com DDD, por exemplo (51) 99999-9999, sem o +55.');
     if (contact.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email)) return showError('Confira o e-mail informado.');
     if (!contact.cidade) return showError('Informe a cidade da obra.');
     if (!f.consent.checked) return showError('Para continuar, aceite o contato da nossa equipe.');
