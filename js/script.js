@@ -5,17 +5,30 @@ const navToggle = document.getElementById('navToggle');
 const nav = document.getElementById('nav');
 const navBackdrop = document.getElementById('navBackdrop');
 
+// No mobile o menu fica fora da tela quando fechado: inert impede que os
+// links escondidos recebam foco pelo Tab. No desktop ele está sempre visível.
+const mobileNav = window.matchMedia('(max-width:960px)');
+function syncNavInert() {
+  nav.inert = mobileNav.matches && !nav.classList.contains('active');
+}
 function closeNav() {
+  const wasOpen = nav.classList.contains('active');
   nav.classList.remove('active');
   navToggle.classList.remove('active');
   navBackdrop.classList.remove('active');
   navToggle.setAttribute('aria-label', 'Abrir menu');
+  navToggle.setAttribute('aria-expanded', 'false');
+  syncNavInert();
+  if (wasOpen && nav.contains(document.activeElement)) navToggle.focus();
 }
 function openNav() {
   nav.classList.add('active');
   navToggle.classList.add('active');
   navBackdrop.classList.add('active');
   navToggle.setAttribute('aria-label', 'Fechar menu');
+  navToggle.setAttribute('aria-expanded', 'true');
+  syncNavInert();
+  nav.querySelector('a').focus();
 }
 navToggle.addEventListener('click', () => {
   nav.classList.contains('active') ? closeNav() : openNav();
@@ -27,6 +40,8 @@ nav.querySelectorAll('a').forEach(link => {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeNav();
 });
+mobileNav.addEventListener('change', syncNavInert);
+syncNavInert();
 
 // Header background on scroll
 const header = document.getElementById('header');
@@ -47,6 +62,12 @@ function animateStat(el) {
   const barFill = el.querySelector('.stat__bar-fill');
   const duration = 1800;
   const start = performance.now();
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    numEl.textContent = prefix + target.toLocaleString('pt-BR') + suffix;
+    if (barFill) { barFill.style.transition = 'none'; barFill.style.transform = 'scaleX(1)'; }
+    return;
+  }
 
   if (barFill) requestAnimationFrame(() => { barFill.style.transform = 'scaleX(1)'; });
 
@@ -86,21 +107,20 @@ function showLightbox(index) {
   const item = galleryItems[lightboxIndex];
   lightboxImg.src = item.dataset.full;
   lightboxImg.alt = item.querySelector('img').alt;
-  lightbox.classList.add('active');
+  if (!lightbox.open) lightbox.showModal();
 }
 
+// <dialog> nativo: Esc, foco e página de trás inerte ficam por conta do navegador.
 galleryItems.forEach((item, index) => {
   item.addEventListener('click', () => showLightbox(index));
 });
-lightboxClose.addEventListener('click', () => lightbox.classList.remove('active'));
-lightboxPrev.addEventListener('click', (e) => { e.stopPropagation(); showLightbox(lightboxIndex - 1); });
-lightboxNext.addEventListener('click', (e) => { e.stopPropagation(); showLightbox(lightboxIndex + 1); });
+lightboxClose.addEventListener('click', () => lightbox.close());
+lightboxPrev.addEventListener('click', () => showLightbox(lightboxIndex - 1));
+lightboxNext.addEventListener('click', () => showLightbox(lightboxIndex + 1));
 lightbox.addEventListener('click', (e) => {
-  if (e.target === lightbox) lightbox.classList.remove('active');
+  if (e.target === lightbox) lightbox.close();
 });
-document.addEventListener('keydown', (e) => {
-  if (!lightbox.classList.contains('active')) return;
-  if (e.key === 'Escape') lightbox.classList.remove('active');
+lightbox.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowLeft') showLightbox(lightboxIndex - 1);
   if (e.key === 'ArrowRight') showLightbox(lightboxIndex + 1);
 });
@@ -194,14 +214,46 @@ form.addEventListener('submit', async (e) => {
   var track = document.querySelector('.testimonials');
   var prevBtn = document.getElementById('testiPrev');
   var nextBtn = document.getElementById('testiNext');
+  var status = document.getElementById('testiStatus');
   if (!track || !prevBtn || !nextBtn) return;
+  var slides = Array.prototype.slice.call(track.querySelectorAll('.testimonial'));
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  function scrollByCard(dir) {
-    var card = track.querySelector('.testimonial');
-    var gap = 24;
-    var amount = card ? card.getBoundingClientRect().width + gap : 320;
-    track.scrollBy({ left: dir * amount, behavior: 'smooth' });
+  function behavior() { return reduceMotion.matches ? 'auto' : 'smooth'; }
+  function maxScroll() { return track.scrollWidth - track.clientWidth; }
+
+  // Avança um card; nas pontas, volta ao começo/fim (loop).
+  function move(dir) {
+    var card = slides[0];
+    var amount = card ? card.getBoundingClientRect().width + 24 : 320;
+    var atEnd = track.scrollLeft >= maxScroll() - 2;
+    var atStart = track.scrollLeft <= 2;
+    if (dir > 0 && atEnd) track.scrollTo({ left: 0, behavior: behavior() });
+    else if (dir < 0 && atStart) track.scrollTo({ left: maxScroll(), behavior: behavior() });
+    else track.scrollBy({ left: dir * amount, behavior: behavior() });
   }
-  prevBtn.addEventListener('click', function () { scrollByCard(-1); });
-  nextBtn.addEventListener('click', function () { scrollByCard(1); });
+  prevBtn.addEventListener('click', function () { move(-1); });
+  nextBtn.addEventListener('click', function () { move(1); });
+
+  // Anuncia aos leitores de tela quais depoimentos estão visíveis quando a rolagem para.
+  function announce() {
+    if (!status) return;
+    var box = track.getBoundingClientRect();
+    var visible = [];
+    slides.forEach(function (s, i) {
+      var r = s.getBoundingClientRect();
+      if (r.left >= box.left - 2 && r.right <= box.right + 2) visible.push(i + 1);
+    });
+    if (!visible.length) return;
+    var total = slides.length;
+    status.textContent = visible.length === 1
+      ? 'Depoimento ' + visible[0] + ' de ' + total
+      : 'Depoimentos ' + visible[0] + ' a ' + visible[visible.length - 1] + ' de ' + total;
+  }
+  var timer;
+  if ('onscrollend' in window) {
+    track.addEventListener('scrollend', announce);
+  } else {
+    track.addEventListener('scroll', function () { clearTimeout(timer); timer = setTimeout(announce, 150); });
+  }
 })();
