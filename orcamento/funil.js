@@ -38,18 +38,8 @@
         { v: 'acima_250', t: 'Mais de 250 m²', pre: 'Mais de', big: '250 m²', f: 1 },
         { v: 'nao_sei', t: 'Ainda não sei', unknown: true }
       ] }] },
-    { name: 'Investimento', title: 'Quanto pretende investir na obra?',
-      lead: 'Só para direcionarmos as soluções certas. Não é uma proposta.',
-      questions: [{ key: 'investimento', label: 'Investimento', options: [
-        { v: 'ate_300', t: 'Até R$ 300 mil' },
-        { v: '300_500', t: 'R$ 300 a 500 mil' },
-        { v: '500_800', t: 'R$ 500 a 800 mil' },
-        { v: '800_1200', t: 'R$ 800 mil a 1,2 milhão' },
-        { v: 'acima_1200', t: 'Acima de R$ 1,2 milhão' },
-        { v: 'nao_sei', t: 'Ainda não defini' }
-      ] }] },
-    { name: 'Prazo e prioridade', title: 'O que é mais importante para você?',
-      lead: 'Isso orienta a conversa com o nosso engenheiro.',
+    { name: 'Início e investimento', title: 'Quando pretende começar e com qual investimento?',
+      lead: 'Só para direcionar a conversa com o engenheiro. Não é uma proposta.',
       questions: [
         { key: 'prazo', label: 'Início', qlabel: 'Quando pretende começar?', cols: 2, options: [
           { v: 'imediato', t: 'O quanto antes' },
@@ -57,16 +47,17 @@
           { v: '6_12_meses', t: '6 a 12 meses' },
           { v: 'pesquisando', t: 'Só pesquisando' }
         ] },
-        { key: 'prioridade', label: 'Prioridade', qlabel: 'O que pesa mais na sua decisão?', hint: 'Marque quantas quiser.', multi: true, options: [
-          { v: 'qualidade', t: 'Qualidade de acabamento' },
-          { v: 'prazo_entrega', t: 'Prazo de entrega' },
-          { v: 'gestao', t: 'Não me preocupar com a obra' },
-          { v: 'custo', t: 'Previsibilidade de custo' },
-          { v: 'tecnologia', t: 'Tecnologia construtiva' }
+        { key: 'investimento', label: 'Investimento', qlabel: 'Quanto pretende investir na obra?', cols: 2, options: [
+          { v: 'ate_300', t: 'Até R$ 300 mil' },
+          { v: '300_500', t: 'R$ 300 a 500 mil' },
+          { v: '500_800', t: 'R$ 500 a 800 mil' },
+          { v: '800_1200', t: 'R$ 800 mil a 1,2 milhão' },
+          { v: 'acima_1200', t: 'Acima de R$ 1,2 milhão' },
+          { v: 'nao_sei', t: 'Ainda não defini' }
         ] }
       ] },
-    { name: 'Seus dados', title: 'Falta pouco para ver seu diagnóstico',
-      lead: 'Precisamos apenas dos seus dados para dar continuidade.', contact: true }
+    { name: 'Seus dados', title: 'Falta pouco: deixe seu contato',
+      lead: 'Um engenheiro da nossa equipe chama você no WhatsApp para conversar sobre o seu projeto.', contact: true }
   ];
 
   // ---- Estado -------------------------------------------------------------
@@ -148,7 +139,7 @@
     html += s.contact ? renderContact() : s.questions.map(renderQuestion).join('');
     body.innerHTML = html + '</section>';
     backBtn.disabled = current === 0;
-    nextBtn.textContent = s.contact ? 'Ver meu diagnóstico' : 'Continuar';
+    nextBtn.textContent = s.contact ? 'Enviar e falar com um engenheiro' : 'Continuar';
     hideError();
     updateNext();
     window.scrollTo(0, 0);
@@ -296,7 +287,7 @@
         finish();
       })
       .catch(function (err) {
-        sending = false; nextBtn.textContent = 'Ver meu diagnóstico'; updateNext();
+        sending = false; nextBtn.textContent = 'Enviar e falar com um engenheiro'; updateNext();
         showError(err instanceof TypeError ? 'Sem conexão. Verifique a internet e tente de novo.' : err.message);
       });
   }
@@ -311,12 +302,12 @@
     quiz.hidden = true; done.hidden = false;
     var primeiro = contact.nome.split(' ')[0];
     $('doneTitle').textContent = primeiro + ', recebemos suas respostas!';
-    var rows = [['sistema', 'Sistema'], ['terreno', 'Terreno'], ['condominio', 'Condomínio fechado'], ['metragem', 'Tamanho'], ['investimento', 'Investimento'], ['prazo', 'Início'], ['prioridade', 'Prioridade']]
+    var rows = [['sistema', 'Sistema'], ['terreno', 'Terreno'], ['condominio', 'Condomínio fechado'], ['metragem', 'Tamanho'], ['investimento', 'Investimento'], ['prazo', 'Início']]
       .map(function (r) { return [r[1], optText(r[0], answers[r[0]])]; });
     rows.push(['Cidade', contact.cidade]);
     $('ficha').innerHTML = rows.filter(function (r) { return r[1]; })
       .map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('');
-    var msg = 'Olá! Sou ' + contact.nome + ', respondi a simulação no site. ' +
+    var msg = 'Olá! Sou ' + contact.nome + ', respondi o formulário no site. ' +
       'Quero construir em ' + (LABEL.sistema[answers.sistema] || 'Steel Frame ou Alvenaria') +
       ', casa de ' + (LABEL.metragem[answers.metragem] || 'tamanho a definir') +
       ', ' + (LABEL.terreno[answers.terreno] || '') + (answers.condominio === 'sim' ? ', em condomínio fechado' : '') + ' (' + contact.cidade + ').';
